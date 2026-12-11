@@ -3,6 +3,17 @@
 A static dashboard combining STM32 support data, published Zephyr Twister JUnit
 reports, an optional Twister test plan, and an optional farm hardware map.
 
+## Update with an agent
+
+Give your coding agent this repository and an update request, for example:
+
+> Update the published farm snapshot from the map at `<path>`, regenerate the
+> dashboard, and push the changes to main.
+
+The agent can follow [AGENTS.md](AGENTS.md) to prepare the inputs, regenerate
+and check the data, and publish it. A push deploys the committed data; changing
+the map alone does not regenerate the dashboard.
+
 ## Run
 
 The project needs Python 3.9 or later and PyYAML 6. Use an existing environment
