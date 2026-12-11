@@ -42,7 +42,8 @@ maps remain ignored by Git. Update the published snapshot when the farm changes.
 
 ## Publishing
 
-GitHub Pages serves the committed snapshot. A daily workflow checks the
+GitHub Pages serves the committed snapshot. A daily workflow, also runnable
+manually, checks the
 `test_results` repository for newer STM32 XML changes and does nothing if only
 other vendors' results changed. When STM32 results change, it checks out the
 matching Zephyr revision, regenerates the support snapshot and Twister plan for
