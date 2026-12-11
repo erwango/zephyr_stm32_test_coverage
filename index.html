@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>STM32 test coverage</title>
+  <link rel="stylesheet" href="assets/style.css?v=9">
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="eyebrow">ZEPHYR · STM32</div>
+      <h1>Test coverage explorer</h1>
+      <p class="lead">Compare support and test results. Find testing gaps.</p>
+      <div id="provenance" class="provenance">Loading data…</div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div id="error" role="alert" hidden></div>
+    <section id="dashboard" hidden>
+      <h2>Snapshot overview</h2>
+      <div id="metrics" class="metrics"></div>
+      <div class="notice">
+        <strong>Matches are approximate; hardware execution is not verified.</strong>
+        Scenarios with a <code>build</code> name component are excluded.
+      </div>
+      <div class="controls">
+        <label>Series <select id="series"><option value="">All series</option></select></label>
+        <label>API category <select id="category"><option value="">All categories</option></select></label>
+        <label>Search scenarios or platforms <input id="search" type="search" placeholder="e.g. adc or nucleo_f429zi"></label>
+      </div>
+      <section>
+        <div class="section-title">
+          <div><div class="eyebrow dark">SUPPORT × RESULTS</div><h2>Explore by series and API</h2></div>
+          <p>Select a cell for details.</p>
+        </div>
+        <div id="matrix-stats" class="matrix-stats" aria-live="polite"></div>
+        <div class="legend"><span><i class="swatch found"></i>Matching results</span>
+          <span><i class="swatch supported"></i>Supported, not tested (no matching result)</span>
+          <span><i class="swatch unknown"></i>Not supported or unknown</span>
+          <span><i class="swatch opportunity"></i>▲ Possible configuration opportunity</span></div>
+        <p class="muted">▲ A board may be ready for an unreported test. Check its configuration and fixtures.</p>
+        <div class="table-wrap"><table id="matrix"></table></div>
+        <div id="selection" class="selection" aria-live="polite">Select a matrix cell to see its evidence.</div>
+      </section>
+      <section>
+        <div class="section-title">
+          <div><div class="eyebrow dark">NEXT STEPS</div><h2>Find a way to test</h2></div>
+          <p>Select a cell to find tests and boards.</p>
+        </div>
+        <div id="actions" class="selection">Select a matrix cell to see suggested actions.</div>
+        <details class="disclosure">
+          <summary>Tests and boards without reported results</summary>
+          <p class="muted">Absent from imported reports; check filters and setup.</p>
+          <label class="checkbox"><input id="show-filtered" type="checkbox"> Include excluded combinations</label>
+          <div id="gaps"></div>
+        </details>
+      </section>
+      <section>
+        <div class="section-title">
+          <div><div class="eyebrow dark">EVOLUTION</div><h2>Reported test coverage</h2></div>
+          <p>Historical snapshots · filter by series</p>
+        </div>
+        <p class="muted">Non-skipped results in reported series; failures and some build-only results count.
+          Category and search filters do not apply.</p>
+        <div id="history" aria-live="polite">Loading historical snapshots…</div>
+      </section>
+      <section>
+        <div class="section-title">
+          <div><div class="eyebrow dark">MAPPING AUDIT</div><h2>Driver results outside the matrix</h2></div>
+          <p>Series and search filters apply; API category does not.</p>
+        </div>
+        <p class="muted">Name and test-directory matches are approximate; some driver results may not be identified.</p>
+        <details class="disclosure" id="driver-disclosure"><summary>Browse driver results</summary>
+          <div id="driver-results" aria-live="polite"></div>
+        </details>
+      </section>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a href="https://github.com/erwango/zephyr_stm32_hw_support">STM32 hardware support</a>
+    <span> · </span>
+    <a href="https://github.com/zephyrproject-rtos/test_results">Zephyr test results</a>
+    <span> · Static, revision-matched snapshot</span>
+  </footer>
+  <script src="assets/app.js?v=14"></script>
+</body>
+</html>

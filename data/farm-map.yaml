@@ -1,0 +1,30 @@
+# Farm snapshot supplied by the user; observation date unknown.
+- {platform: b_u585i_iot02a/stm32u585xx, connected: true, fixtures: [gpio_loopback, spi_loopback, i2c_bus_short]}
+- {platform: nucleo_wl55jc/stm32wl55xx, connected: true, fixtures: [gpio_loopback, spi_loopback, dac_adc_loopback, i2c_bus_short]}
+- {platform: stm32h7s78_dk/stm32h7s7xx, connected: true, fixtures: [spi_loopback, fixture_sdhc]}
+- {platform: stm32h573i_dk/stm32h573xx, connected: false, fixtures: [spi_loopback, i2c_bus_short, dac_adc_loopback, fixture_sdhc]}
+- {platform: nucleo_g474re/stm32g474xx, connected: true, fixtures: [gpio_loopback, spi_loopback, dac_adc_loopback, i2c_bus_short, gpio_spi_loopback]}
+- {platform: stm32l562e_dk/stm32l562xx, connected: true, fixtures: [gpio_loopback, spi_loopback, i2c_bus_short, fixture_sdhc]}
+- {platform: stm32n6570_dk/stm32n657xx/sb, connected: true, fixtures: [gpio_loopback, spi_loopback, i2c_bus_short, fixture_sdhc]}
+- {platform: stm32h573i_dk/stm32h573xx, connected: true, fixtures: [spi_loopback, i2c_bus_short, dac_adc_loopback, fixture_sdhc]}
+- {platform: nucleo_h753zi/stm32h753xx, connected: true, fixtures: [gpio_loopback, spi_loopback, i2c_bus_short, dac_adc_loopback, gpio_spi_loopback]}
+- {platform: nucleo_c5a3zg/stm32c5a3xx, connected: true, fixtures: [gpio_loopback, spi_loopback, i2c_bus_short]}
+- {platform: nucleo_wba55cg/stm32wba55xx, connected: true, fixtures: [gpio_loopback, spi_loopback, i2c_bus_short]}
+- {platform: nucleo_wb09ke/stm32wb09, connected: true, fixtures: [spi_loopback]}
+- {platform: nucleo_u385rg_q/stm32u385xx, connected: true, fixtures: [gpio_loopback, spi_loopback, i2c_bus_short, gpio_spi_loopback]}
+- {platform: nucleo_f439zi/stm32f439xx, connected: false, fixtures: [gpio_loopback, spi_loopback, dac_adc_loopback, i2c_bus_short, gpio_spi_loopback]}
+- {platform: nucleo_f207zg/stm32f207xx, connected: true, fixtures: [gpio_loopback, spi_loopback, dac_adc_loopback, i2c_bus_short]}
+- {platform: nucleo_f103rb/stm32f103xb, connected: false, fixtures: [gpio_loopback, spi_loopback]}
+- {platform: nucleo_c071rb/stm32c071xx, connected: true, fixtures: [gpio_loopback, spi_loopback, i2c_bus_short]}
+- {platform: nucleo_f746zg/stm32f746xx, connected: true, fixtures: [gpio_loopback, spi_loopback, dac_adc_loopback, i2c_bus_short]}
+- {platform: stm32f3_disco@B/stm32f303xc, connected: true, fixtures: [gpio_loopback, spi_loopback, dac_adc_loopback]}
+- {platform: nucleo_l073rz/stm32l073xx, connected: true, fixtures: [dac_adc_loopback, i2c_bus_short]}
+- {platform: nucleo_l152re/stm32l152xe, connected: true, fixtures: [gpio_loopback, dac_adc_loopback, i2c_bus_short, spi_loopback]}
+- {platform: nucleo_wb55rg/stm32wb55xx, connected: true, fixtures: [gpio_loopback, spi_loopback]}
+- {platform: nucleo_f091rc/stm32f091xc, connected: true, fixtures: [spi_loopback, gpio_loopback, dac_adc_loopback, i2c_bus_short]}
+- {platform: nucleo_f401re, connected: false, fixtures: [gpio_loopback]}
+- {platform: disco_l475_iot1/stm32l475xx, connected: true, fixtures: [spi_loopback, gpio_loopback, dac_adc_loopback, i2c_bus_short]}
+- {platform: nucleo_g071rb/stm32g071xx, connected: true, fixtures: [spi_loopback, gpio_loopback, dac_adc_loopback, i2c_bus_short]}
+- {platform: nucleo_f103rb/stm32f103xb, connected: true, fixtures: [gpio_loopback, spi_loopback]}
+- {platform: stm32u083c_dk/stm32u083xx, connected: true, fixtures: [i2c_bus_short, spi_loopback, gpio_loopback]}
+- {platform: nucleo_f429zi/stm32f429xx, connected: true, fixtures: [gpio_loopback, spi_loopback, dac_adc_loopback, i2c_bus_short, gpio_spi_loopback]}

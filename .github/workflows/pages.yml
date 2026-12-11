@@ -1,0 +1,116 @@
+name: Publish STM32 test coverage
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "30 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out dashboard
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dashboard dependencies
+        run: pip install -r requirements.txt
+
+      - name: Check for new STM32 results
+        id: check
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/check_results.py
+
+      - name: Check out support scanner
+        if: steps.check.outputs.update == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: erwango/zephyr_stm32_hw_support
+          path: support-scanner
+
+      - name: Prepare revision-matched Zephyr workspace
+        if: steps.check.outputs.update == 'true'
+        env:
+          REVISION: ${{ steps.check.outputs.revision }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          mkdir -p "$RUNNER_TEMP/workspace"
+          git clone --filter=blob:none https://github.com/zephyrproject-rtos/zephyr \
+            "$RUNNER_TEMP/workspace/zephyr"
+          git -C "$RUNNER_TEMP/workspace/zephyr" checkout --detach "${REVISION##*-g}"
+          pip install west
+          pip install -r "$RUNNER_TEMP/workspace/zephyr/scripts/requirements.txt"
+          west init -l "$RUNNER_TEMP/workspace/zephyr"
+          cd "$RUNNER_TEMP/workspace"
+          west update --narrow -o=--depth=1
+          export ZEPHYR_BASE="$RUNNER_TEMP/workspace/zephyr"
+          west sdk install -t arm-zephyr-eabi -d "$RUNNER_TEMP/zephyr-sdk"
+
+      - name: Refresh dashboard and history
+        if: steps.check.outputs.update == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ZEPHYR_BASE: ${{ runner.temp }}/workspace/zephyr
+          ZEPHYR_SDK_INSTALL_DIR: ${{ runner.temp }}/zephyr-sdk
+          ZEPHYR_TOOLCHAIN_VARIANT: zephyr
+          REVISION: ${{ steps.check.outputs.revision }}
+          RESULTS_REF: ${{ steps.check.outputs.results_repo_ref }}
+          PUBLISHED_AT: ${{ steps.check.outputs.published_at }}
+        run: |
+          python scripts/refresh.py --zephyr "$ZEPHYR_BASE" --support-project support-scanner \
+            --revision "$REVISION" --results-repo-ref "$RESULTS_REF" --published-at "$PUBLISHED_AT"
+
+      - name: Save updated snapshot
+        if: steps.check.outputs.update == 'true'
+        env:
+          REVISION: ${{ steps.check.outputs.revision }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/dashboard.json data/history.json
+          git commit -m "Update STM32 test results for $REVISION"
+          git push
+
+      - name: Prepare Pages files
+        if: github.event_name != 'schedule' || steps.check.outputs.update == 'true'
+        run: |
+          mkdir -p "$RUNNER_TEMP/site/data"
+          cp index.html "$RUNNER_TEMP/site/"
+          cp -r assets "$RUNNER_TEMP/site/"
+          cp data/dashboard.json data/history.json "$RUNNER_TEMP/site/data/"
+
+      - name: Configure Pages
+        if: github.event_name != 'schedule' || steps.check.outputs.update == 'true'
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        if: github.event_name != 'schedule' || steps.check.outputs.update == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/site
+
+      - name: Deploy Pages
+        id: deployment
+        if: github.event_name != 'schedule' || steps.check.outputs.update == 'true'
+        uses: actions/deploy-pages@v4

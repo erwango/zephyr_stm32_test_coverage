@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.tmp
+# Raw plans and local farm maps may contain local paths or device details.
+data/testplan.json
+data/*.local.yaml
+*.local.md

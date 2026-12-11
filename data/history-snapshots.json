@@ -1,0 +1,74 @@
+{
+  "snapshots": [
+    {
+      "revision": "v4.4.0-14452-ge17d4c6c86af",
+      "results_repo_ref": "b366aba02f84ac6725b4817acc61e9000d2fcf37",
+      "published_at": "2026-09-09T10:05:28Z",
+      "support": "history/e17d4c6c86af-support.json",
+      "catalog": "history/e17d4c6c86af-catalog.json"
+    },
+    {
+      "revision": "v4.4.0-15312-g6275de3e4eac",
+      "results_repo_ref": "f0af5685c80c47781a6c8079146d3453039f3e01",
+      "published_at": "2026-09-16T07:14:51Z",
+      "support": "history/6275de3e4eac-support.json",
+      "catalog": "history/6275de3e4eac-catalog.json"
+    },
+    {
+      "revision": "v4.4.0-16276-g0388ef0c424d",
+      "results_repo_ref": "02d1b3e79668bfb0631a5fccf7e209a9e7d20d27",
+      "published_at": "2026-09-24T03:42:27Z",
+      "support": "history/0388ef0c424d-support.json",
+      "catalog": "history/0388ef0c424d-catalog.json"
+    },
+    {
+      "revision": "v4.5.0-rc1-513-ga8cdae5206c2",
+      "results_repo_ref": "04d72a0982340e1f04172dd77aefa2d1ccc03454",
+      "published_at": "2026-10-14T10:03:01Z",
+      "support": "history/a8cdae5206c2-support.json",
+      "catalog": "history/a8cdae5206c2-catalog.json"
+    },
+    {
+      "revision": "v4.5.0-rc2-179-gf78c4deb4523",
+      "results_repo_ref": "03a569302b348c7cafa1b6a415bab5a8b548f98f",
+      "published_at": "2026-10-21T08:01:59Z",
+      "support": "history/f78c4deb4523-support.json",
+      "catalog": "history/f78c4deb4523-catalog.json"
+    },
+    {
+      "revision": "v4.5.0-rc3-31-gd1d74eba22d6",
+      "results_repo_ref": "6c3546ca5505f57cc34a48e13fe81fba8f58f577",
+      "published_at": "2026-10-28T10:24:51Z",
+      "support": "history/d1d74eba22d6-support.json",
+      "catalog": "history/d1d74eba22d6-catalog.json"
+    },
+    {
+      "revision": "v4.5.0-1202-gd1b8eec76bfd",
+      "results_repo_ref": "f7d809fff783e4047e82e292a60cb01df91295da",
+      "published_at": "2026-11-04T11:23:07Z",
+      "support": "history/d1b8eec76bfd-support.json",
+      "catalog": "history/d1b8eec76bfd-catalog.json"
+    },
+    {
+      "revision": "v4.5.0-3203-g29d3d75b7ef6",
+      "results_repo_ref": "fca73cee77fc13a475938962d2b762b573b44ded",
+      "published_at": "2026-11-19T03:19:09Z",
+      "support": "history/29d3d75b7ef6-support.json",
+      "catalog": "history/29d3d75b7ef6-catalog.json"
+    },
+    {
+      "revision": "v4.5.0-4291-gda56cf412ec1",
+      "results_repo_ref": "b3344ab44e35eada8fd3e97b37823bef3a83b897",
+      "published_at": "2026-11-25T08:58:43Z",
+      "support": "history/da56cf412ec1-support.json",
+      "catalog": "history/da56cf412ec1-catalog.json"
+    },
+    {
+      "revision": "v4.5.0-5580-ge912f812199b",
+      "results_repo_ref": "b57a7d0b9dff05785c3c95351976b682e5fd0878",
+      "published_at": "2026-12-02T08:34:02Z",
+      "support": "history/e912f812199b-support.json",
+      "catalog": "history/e912f812199b-catalog.json"
+    }
+  ]
+}
