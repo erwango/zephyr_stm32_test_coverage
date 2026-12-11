@@ -203,19 +203,20 @@ function renderMatrix() {
       }
     }
   }
-  let supported = 0, covered = 0, opportunities = 0;
+  let covered = 0, notTested = 0, opportunities = 0;
   for (const item of series) {
     for (const category of categories) {
       if (supportState(category, item.name) !== "supported") continue;
-      supported++;
       const key = `${item.name}|${category.name}`;
       if (lookup.has(key)) {
         covered++;
-      } else if (opportunityCells.has(key)) {
-        opportunities++;
+      } else {
+        notTested++;
+        if (opportunityCells.has(key)) opportunities++;
       }
     }
   }
+  const supported = covered + notTested;
   const opportunityPercent = data.plan?.provided && data.lab?.provided
     ? percentage(opportunities, supported) : "—";
   const opportunityCount = data.plan?.provided && data.lab?.provided
@@ -230,9 +231,9 @@ function renderMatrix() {
         const count = lookup.get(`${item.name}|${category.name}`) || 0;
         const state = supportState(category, item.name);
         const opportunity = state === "supported" && opportunityCells.has(`${item.name}|${category.name}`);
-        const style = count ? "found" : state === "supported" ? "supported" : "unknown";
+        const style = state !== "supported" ? "unknown" : count ? "found" : "supported";
         const label = count ? `${count} report${count === 1 ? "" : "s"}` : "—";
-        const description = `${state}; ${count} matching platform reports${opportunity ? `; possible configuration opportunity, effort unverified${count ? "; excluded from not-tested opportunity statistic" : ""}` : ""}`;
+        const description = `${state}; ${count} matching platform reports${state !== "supported" ? "; excluded from coverage" : ""}${opportunity ? `; possible configuration opportunity, effort unverified${count ? "; excluded from not-tested opportunity statistic" : ""}` : ""}`;
         return `<td><button class="cell ${style}${opportunity ? " opportunity" : ""}" data-series="${escapeHtml(item.name)}" data-category="${escapeHtml(category.name)}" title="${escapeHtml(description)}" aria-label="${escapeHtml(`${item.name}, ${category.name}: ${description}`)}">${label}${opportunity ? " ▲" : ""}</button></td>`;
       }).join("")}</tr>`).join("")}</tbody>`;
 }

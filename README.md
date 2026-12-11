@@ -139,7 +139,10 @@ filters resolve only at build time.
 
 - The matrix quick stats use the currently displayed supported series/category
   pairs as their denominator. Coverage counts pairs with a matching report,
-  including skipped-only results; the opportunity percentage counts supported
+  including skipped-only results. Coverage is matching supported pairs divided
+  by matching supported pairs plus supported pairs without a matching result.
+  Cells not marked supported are excluded, even when they show reports; the
+  opportunity percentage counts supported
   pairs without a matching report that have a ▲ lead. Matching-result cells may
   also have ▲ leads, but are excluded from that percentage. "Not tested" means
   no matching result was found, not proof that no test ran. If the farm map or

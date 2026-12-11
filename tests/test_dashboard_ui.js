@@ -205,9 +205,11 @@ test("matrix percentages exclude matching-result opportunities from not-tested o
   context.testData = {
     support: {series: [{name: "stm32f4x", socs: [{boards: ["board"]}]}],
       categories: [category("adc", "supported"), category("pwm", "supported"),
-        category("spi", "supported"), category("i2c", "absent")]},
+        category("spi", "supported"), category("i2c", "not_available"),
+        category("gpio", "unknown")]},
     reports: [{platform: "board/soc", series: ["stm32f4x"],
-      scenarios: [{name: "adc.result", category: "adc", skipped: 1}]}],
+      scenarios: [{name: "adc.result", category: "adc", skipped: 1},
+        {name: "i2c.result", category: "i2c"}, {name: "gpio.result", category: "gpio"}]}],
     lab: {provided: true, platforms: {"board/soc": [{connected: true, fixtures: []}]}},
     plan: {provided: true, instances: [instance("adc.extra", "adc"),
       instance("pwm.test", "pwm"), instance("i2c.test", "i2c")]}
@@ -219,6 +221,8 @@ test("matrix percentages exclude matching-result opportunities from not-tested o
   const matrix = document.querySelector("#matrix").innerHTML;
   assert.match(matrix, /class="cell found opportunity"[^>]*excluded from not-tested opportunity statistic/);
   assert.match(matrix, /class="cell supported opportunity"[^>]*data-category="pwm"/);
+  assert.match(matrix, /class="cell unknown"[^>]*data-category="i2c"[^>]*excluded from coverage[^>]*>1 report/);
+  assert.match(matrix, /class="cell unknown"[^>]*data-category="gpio"[^>]*excluded from coverage[^>]*>1 report/);
   document.querySelector("#category").value = "pwm";
   vm.runInContext("renderMatrix();", context);
   assert.match(stats(), /Coverage \(includes skipped tests\) <strong>0\.0%<\/strong> \(0\/1\)/);
