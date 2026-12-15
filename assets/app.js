@@ -21,6 +21,10 @@ function supportState(category, series) {
     states.includes("not_available") ? "not available" : "unknown";
 }
 
+function displaySeriesName(name) {
+  return name.replace(/^stm32/i, "").replace(/x$/i, "").toUpperCase();
+}
+
 function matchingReports(series, category) {
   return data.reports.flatMap((report) =>
     (!series || report.series.includes(series))
@@ -153,10 +157,12 @@ function renderHistory() {
       <br><span class="muted">${metric.platform_reports} platform report(s)</span>
       ${missing ? `<details><summary>Without matching result</summary>${missing}</details>` : ""}</td>`;
   }).join("")}</tr>`).join("");
+  const trendOpen = $("#history-trend")?.open ? "open" : "";
   const seriesOpen = $("#history-by-series")?.open ? "open" : "";
   const snapshotsOpen = $("#history-snapshots")?.open ? "open" : "";
   const seriesHistoryOpen = $("#history-series-history")?.open ? "open" : "";
-  $("#history").innerHTML = `${historyChart(snapshots, seriesFilter)}
+  $("#history").innerHTML = `<details class="disclosure" id="history-trend" ${trendOpen}>
+      <summary>Coverage trend</summary>${historyChart(snapshots, seriesFilter)}</details>
     <details class="disclosure" id="history-by-series" ${seriesOpen}>
       <summary>By series · ${escapeHtml(snapshots[snapshots.length - 1].published_at.slice(0, 10))}</summary>
       ${seriesBars(snapshots[snapshots.length - 1], seriesFilter)}</details>
@@ -223,18 +229,18 @@ function renderMatrix() {
     ? `${num(opportunities)}/${num(supported)}` : "plan or farm map unavailable";
   $("#matrix-stats").innerHTML =
     `<span>Coverage (includes skipped tests) <strong>${percentage(covered, supported)}</strong> (${num(covered)}/${num(supported)})</span>
-     <span>Supported, not tested with possible configuration opportunity <strong>${opportunityPercent}</strong> (${opportunityCount})</span>`;
+     <span>Additional coverage opportunity (supported, not tested) <strong>${opportunityPercent}</strong> (${opportunityCount})</span>`;
   $("#matrix").innerHTML = `<thead><tr><th>API category</th>${series.map((item) =>
-    `<th>${escapeHtml(item.name)}</th>`).join("")}</tr></thead><tbody>${categories.map((category) =>
-    `<tr><td><strong>${escapeHtml(category.name)}</strong><br><span class="muted">${escapeHtml(category.group)}</span></td>${
+    `<th title="${escapeHtml(item.name)}">${escapeHtml(displaySeriesName(item.name))}</th>`).join("")}</tr></thead><tbody>${categories.map((category) =>
+    `<tr><td><strong class="matrix-category">${escapeHtml(category.name)}</strong><span class="matrix-group">${escapeHtml(category.group)}</span></td>${
       series.map((item) => {
         const count = lookup.get(`${item.name}|${category.name}`) || 0;
         const state = supportState(category, item.name);
         const opportunity = state === "supported" && opportunityCells.has(`${item.name}|${category.name}`);
         const style = state !== "supported" ? "unknown" : count ? "found" : "supported";
-        const label = count ? `${count} report${count === 1 ? "" : "s"}` : "—";
-        const description = `${state}; ${count} matching platform reports${state !== "supported" ? "; excluded from coverage" : ""}${opportunity ? `; possible configuration opportunity, effort unverified${count ? "; excluded from not-tested opportunity statistic" : ""}` : ""}`;
-        return `<td><button class="cell ${style}${opportunity ? " opportunity" : ""}" data-series="${escapeHtml(item.name)}" data-category="${escapeHtml(category.name)}" title="${escapeHtml(description)}" aria-label="${escapeHtml(`${item.name}, ${category.name}: ${description}`)}">${label}${opportunity ? " ▲" : ""}</button></td>`;
+        const label = count ? "" : "—";
+        const description = `${state}; ${count} matching platform report${count === 1 ? "" : "s"}${state !== "supported" ? "; excluded from coverage" : ""}${opportunity ? `; additional coverage opportunity, effort unverified${count ? "; excluded from not-tested opportunity statistic" : ""}` : ""}`;
+        return `<td><button class="cell ${style}${opportunity ? " opportunity" : ""}" data-series="${escapeHtml(item.name)}" data-category="${escapeHtml(category.name)}" title="${escapeHtml(description)}" aria-label="${escapeHtml(`${item.name}, ${category.name}: ${description}`)}">${label}${opportunity ? ' <span class="opportunity-mark" aria-hidden="true">⚙</span>' : ""}</button></td>`;
       }).join("")}</tr>`).join("")}</tbody>`;
 }
 
@@ -290,7 +296,7 @@ function renderActions() {
     const steps = actionSteps(item);
     const opportunity = configurationOpportunity(item);
     return `<li class="action-item${opportunity ? " opportunity-step" : ""}">
-      <strong>${opportunity ? "▲ " : ""}${escapeHtml(item.name)}</strong> · ${escapeHtml(item.platform)}
+      <strong>${opportunity ? '<span class="opportunity-mark" role="img" aria-label="Additional coverage opportunity" title="Additional coverage opportunity">⚙</span> ' : ""}${escapeHtml(item.name)}</strong> · ${escapeHtml(item.platform)}
       ${sourceLink(item) ? `· ${sourceLink(item)}` : ""}
       <ul>${steps.map((step) => `<li>${escapeHtml(step)}</li>`).join("")}</ul></li>`;
   }).join("");

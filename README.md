@@ -143,8 +143,9 @@ filters resolve only at build time.
   by matching supported pairs plus supported pairs without a matching result.
   Cells not marked supported are excluded, even when they show reports; the
   opportunity percentage counts supported
-  pairs without a matching report that have a ▲ lead. Matching-result cells may
-  also have ▲ leads, but are excluded from that percentage. "Not tested" means
+  pairs without a matching report that have an additional coverage opportunity.
+  Matching-result cells may also have that marker, but are excluded from that
+  percentage. "Not tested" means
   no matching result was found, not proof that no test ran. If the farm map or
   plan is unavailable, the opportunity percentage is unknown. These are candidate
   evidence metrics, not verified hardware coverage. Series and category filters
@@ -215,10 +216,11 @@ filters resolve only at build time.
   list. No action found is not proof that no test exists.
   Expand the reported scenario/platform pairs to see which boards contributed to
   that cell; a cell counts reports within one series, not all STM32 boards.
-- A purple outline and ▲ mark a possible configuration opportunity: a supported
-  series/category has an unreported, non-filtered test on a farm device marked
-  connected with its declared fixtures, and either a recognizable devicetree
-  filter or no known metadata blocker. Matching highlighted next steps are purple.
+- A purple gear icon marks an additional coverage opportunity: a
+  supported series/category has an unreported, non-filtered test on a farm
+  device marked connected with its declared fixtures, and either a recognizable
+  devicetree filter or no known metadata blocker. Matching highlighted next
+  steps are purple.
   The map is a snapshot; this does not verify applicability, current availability,
   campaign selection, or that the change is easy. Other opportunities may be missed.
 - For simple devicetree alias and compatible filters, suggested actions identify

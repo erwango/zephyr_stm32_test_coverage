@@ -6,6 +6,28 @@ const path = require("node:path");
 const test = require("node:test");
 const vm = require("node:vm");
 
+test("coverage trend is collapsible and preserves its state on rerender", () => {
+  const elements = new Map();
+  const document = {querySelector(selector) {
+    if (!elements.has(selector)) {
+      elements.set(selector, {value: "", innerHTML: "", addEventListener() {}});
+    }
+    return elements.get(selector);
+  }};
+  const context = vm.createContext({document, fetch: () => new Promise(() => {})});
+  vm.runInContext(fs.readFileSync(path.join(__dirname, "../assets/app.js"), "utf8"), context);
+  context.testHistory = {snapshots: [{published_at: "2026-01-01", revision: "v1",
+    results_repo_ref: "abc", series: {}, overall: {reported: 1, supported: 2,
+      series_with_reports: 1, series_without_reports: 0, excluded_supported: 0}}]};
+  vm.runInContext("history = testHistory; renderHistory();", context);
+  const output = () => document.querySelector("#history").innerHTML;
+  assert.match(output(), /<details class="disclosure" id="history-trend"\s*>\s*<summary>Coverage trend<\/summary>/);
+  assert.match(output(), /class="trend-chart"/);
+  document.querySelector("#history-trend").open = true;
+  vm.runInContext("renderHistory();", context);
+  assert.match(output(), /<details class="disclosure" id="history-trend" open>/);
+});
+
 test("driver audit includes non-matrix results and paginates without hiding them", () => {
   const elements = new Map();
   const document = {querySelector(selector) {
@@ -168,9 +190,11 @@ test("matrix highlights only supported cells with actionable farm evidence", () 
     plan: {provided: true, instances: [{...base, name: "drivers.pwm", category: "pwm"}]}
   };
   vm.runInContext("data = testData; resultIndex = new Set(); renderMatrix();", context);
+  assert.match(document.querySelector("#matrix").innerHTML, /<th title="stm32f4x">F4<\/th>/);
   assert.match(document.querySelector("#matrix").innerHTML, /class="cell supported opportunity"/);
-  assert.match(document.querySelector("#matrix").innerHTML, /possible configuration opportunity/);
-  assert.match(document.querySelector("#matrix").innerHTML, /▲/);
+  assert.match(document.querySelector("#matrix").innerHTML, /additional coverage opportunity/);
+  assert.match(document.querySelector("#matrix").innerHTML, /class="opportunity-mark" aria-hidden="true">⚙<\/span>/);
+  assert.doesNotMatch(document.querySelector("#matrix").innerHTML, /▲/);
 
   context.testData.lab.platforms["board/soc"][0].connected = false;
   vm.runInContext("renderMatrix();", context);
@@ -217,21 +241,21 @@ test("matrix percentages exclude matching-result opportunities from not-tested o
   vm.runInContext("data = testData; resultIndex = new Set(); renderMatrix();", context);
   const stats = () => document.querySelector("#matrix-stats").innerHTML;
   assert.match(stats(), /Coverage \(includes skipped tests\) <strong>33\.3%<\/strong> \(1\/3\)/);
-  assert.match(stats(), /Supported, not tested with possible configuration opportunity <strong>33\.3%<\/strong> \(1\/3\)/);
+  assert.match(stats(), /Additional coverage opportunity \(supported, not tested\) <strong>33\.3%<\/strong> \(1\/3\)/);
   const matrix = document.querySelector("#matrix").innerHTML;
-  assert.match(matrix, /class="cell found opportunity"[^>]*excluded from not-tested opportunity statistic/);
+  assert.match(matrix, /class="cell found opportunity"[^>]*1 matching platform report[^>]*excluded from not-tested opportunity statistic[^>]*> <span class="opportunity-mark"/);
   assert.match(matrix, /class="cell supported opportunity"[^>]*data-category="pwm"/);
-  assert.match(matrix, /class="cell unknown"[^>]*data-category="i2c"[^>]*excluded from coverage[^>]*>1 report/);
-  assert.match(matrix, /class="cell unknown"[^>]*data-category="gpio"[^>]*excluded from coverage[^>]*>1 report/);
+  assert.match(matrix, /class="cell unknown"[^>]*data-category="i2c"[^>]*1 matching platform report; excluded from coverage[^>]*><\/button>/);
+  assert.match(matrix, /class="cell unknown"[^>]*data-category="gpio"[^>]*1 matching platform report; excluded from coverage[^>]*><\/button>/);
   document.querySelector("#category").value = "pwm";
   vm.runInContext("renderMatrix();", context);
   assert.match(stats(), /Coverage \(includes skipped tests\) <strong>0\.0%<\/strong> \(0\/1\)/);
-  assert.match(stats(), /opportunity <strong>100\.0%<\/strong> \(1\/1\)/);
+  assert.match(stats(), /Additional coverage opportunity \(supported, not tested\) <strong>100\.0%<\/strong> \(1\/1\)/);
   document.querySelector("#category").value = "i2c";
   vm.runInContext("renderMatrix();", context);
   assert.match(stats(), /Coverage \(includes skipped tests\) <strong>—<\/strong> \(0\/0\)/);
   context.testData.lab = {provided: false};
   document.querySelector("#category").value = "pwm";
   vm.runInContext("renderMatrix();", context);
-  assert.match(stats(), /opportunity <strong>—<\/strong> \(plan or farm map unavailable\)/);
+  assert.match(stats(), /Additional coverage opportunity \(supported, not tested\) <strong>—<\/strong> \(plan or farm map unavailable\)/);
 });

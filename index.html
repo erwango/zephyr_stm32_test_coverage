@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>STM32 test coverage</title>
-  <link rel="stylesheet" href="assets/style.css?v=9">
+  <link rel="stylesheet" href="assets/style.css?v=14">
 </head>
 <body>
   <header>
@@ -38,8 +38,7 @@
         <div class="legend"><span><i class="swatch found"></i>Matching results</span>
           <span><i class="swatch supported"></i>Supported, not tested (no matching result)</span>
           <span><i class="swatch unknown"></i>Not supported or unknown (excluded)</span>
-          <span><i class="swatch opportunity"></i>▲ Possible configuration opportunity</span></div>
-        <p class="muted">▲ A board may be ready for an unreported test. Check its configuration and fixtures.</p>
+          <span><i class="swatch opportunity"><span class="opportunity-mark" aria-hidden="true">⚙</span></i>Additional coverage opportunity</span></div>
         <div class="table-wrap"><table id="matrix"></table></div>
         <div id="selection" class="selection" aria-live="polite">Select a matrix cell to see its evidence.</div>
       </section>
@@ -83,6 +82,6 @@
     <a href="https://github.com/zephyrproject-rtos/test_results">Zephyr test results</a>
     <span> · Static, revision-matched snapshot</span>
   </footer>
-  <script src="assets/app.js?v=15"></script>
+  <script src="assets/app.js?v=21"></script>
 </body>
 </html>

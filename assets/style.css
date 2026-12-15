@@ -51,16 +51,23 @@ section section { margin: 28px 0; }
 .legend { display: flex; flex-wrap: wrap; gap: 16px; padding: 8px 10px; font-size: .78rem; color: var(--muted); margin: 14px 0; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; }
 .swatch { display: inline-block; height: 14px; width: 14px; border: 1px solid var(--border); border-radius: 3px; margin-right: 5px; vertical-align: middle; }
 .found { background: var(--found); }.supported { background: var(--supported); }.unknown { background: var(--unknown); }
-.opportunity { box-shadow: inset 0 0 0 2px var(--opportunity); }
 .table-wrap { overflow: auto; max-height: 650px; border: 1px solid var(--border); background: var(--background); border-radius: 6px; }
 table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: .75rem; }
 th, td { padding: 7px 8px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
 th { color: #fff; background: var(--blue); border-bottom: 2px solid var(--yellow); font-size: .72rem; white-space: nowrap; position: sticky; top: 0; z-index: 1; }
-#matrix td:first-child { position: sticky; left: 0; z-index: 2; background: var(--surface); min-width: 145px; }
-#matrix th:first-child { position: sticky; left: 0; z-index: 3; background: var(--blue); min-width: 145px; }
-#matrix td:not(:first-child) { padding: 3px; text-align: center; }
-.cell { border: 0; border-radius: 3px; cursor: pointer; min-width: 52px; padding: 6px; font: inherit; color: var(--text); white-space: nowrap; }
+#matrix { min-width: 100%; table-layout: fixed; }
+#matrix th { min-width: 0; padding: 4px 2px; text-align: center; vertical-align: middle; white-space: normal; overflow-wrap: anywhere; font-size: .62rem; line-height: 1.15; }
+#matrix td:first-child { position: sticky; left: 0; z-index: 2; width: 10rem; min-width: 10rem; background: var(--surface); vertical-align: middle; }
+#matrix th:first-child { position: sticky; left: 0; z-index: 3; width: 10rem; min-width: 10rem; background: var(--blue); text-align: left; }
+#matrix td:not(:first-child) { padding: 2px; text-align: center; vertical-align: middle; }
+#matrix tbody tr:hover td:first-child { box-shadow: inset 0 0 0 999px rgba(0, 30, 145, .08); }
+.matrix-category { display: block; color: var(--accent-text); }
+.matrix-group { display: inline-block; margin-top: 3px; padding: 1px 7px; border: 1px solid var(--border); border-radius: 999px; color: var(--muted); font-size: .62rem; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; }
+.cell { display: inline-flex; align-items: center; justify-content: center; gap: 3px; width: 100%; border: 0; border-radius: 3px; cursor: pointer; min-width: 0; min-height: 1.7rem; padding: 4px 1px; font: inherit; font-size: .68rem; color: var(--text); white-space: nowrap; }
 .cell:hover, .cell:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.opportunity-mark { display: inline-flex; align-items: center; justify-content: center; width: 1.25em; height: 1.25em; border: 1px solid currentColor; border-radius: 50%; color: var(--opportunity); font-family: "Segoe UI Symbol", sans-serif; font-size: .85em; line-height: 1; vertical-align: middle; }
+.swatch.opportunity { display: inline-flex; align-items: center; justify-content: center; }
+.swatch .opportunity-mark { width: auto; height: auto; border: 0; font-size: .72rem; }
 .selection, .empty { margin-top: 12px; padding: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; font-size: .86rem; line-height: 1.5; }
 .selection h3 { margin: 0 0 6px; }.selection p { margin: 5px 0; }
 .opportunity-step { color: var(--opportunity); font-weight: 650; }
@@ -77,7 +84,7 @@ th { color: #fff; background: var(--blue); border-bottom: 2px solid var(--yellow
 .pagination button { font: inherit; color: var(--text); background: var(--background); border: 1px solid var(--border); border-radius: 5px; padding: 7px 12px; cursor: pointer; }
 .pagination button:disabled { color: var(--muted); opacity: .7; cursor: default; }
 .pagination button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-.chart-wrap { overflow-x: auto; padding: 10px 8px 0; border: 1px solid var(--border); border-radius: 6px; background: var(--background); }
+.chart-wrap { max-width: 800px; overflow-x: auto; padding: 10px 8px 0; border: 1px solid var(--border); border-radius: 6px; background: var(--background); }
 .trend-chart { display: block; width: 100%; min-width: 720px; height: auto; color: var(--muted); font-size: 12px; }
 .trend-chart text { fill: currentColor; }
 .chart-grid { stroke: var(--border); stroke-width: 1; }
@@ -101,4 +108,10 @@ footer { color: var(--muted); font-size: .72rem; border-top: 1px solid var(--bor
 @media (max-width: 600px) {
   .series-bars { grid-template-columns: minmax(0, 1fr); }
   .series-bar { grid-template-columns: 90px minmax(45px, 1fr) 100px; }
+}
+@media (max-width: 1000px) {
+  #matrix { min-width: max-content; table-layout: auto; }
+  #matrix th { min-width: 4rem; white-space: nowrap; overflow-wrap: normal; }
+  #matrix th:first-child, #matrix td:first-child { min-width: 10rem; }
+  .cell { min-width: 52px; }
 }
